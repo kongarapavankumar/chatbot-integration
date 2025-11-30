@@ -1,7 +1,5 @@
 package org.example.chatbot.service;
 
-
-
 import org.apache.lucene.analysis.Analyzer;
 import org.apache.lucene.document.Document;
 import org.apache.lucene.index.DirectoryReader;
@@ -61,18 +59,47 @@ public class HybridSearchService {
                 Map<String, Object> entry = new HashMap<>();
                 entry.put("id", id);
                 entry.put("snippet", snippet);
-                entry.put("bm25", bm25);
-                entry.put("sim", sim);
-                entry.put("hybrid", hybrid);
+                entry.put("bm25", bm25);   // stored as Float
+                entry.put("sim", sim);     // stored as Double
+                entry.put("hybrid", hybrid); // stored as Double
                 results.add(entry);
             }
 
-            results.sort((a, b) ->
-                    Double.compare((double) b.get("hybrid"), (double) a.get("hybrid")));
+            // Decide scoring strategy based on query type
+            boolean definitionQuery = query.toLowerCase().startsWith("what is")
+                    || query.toLowerCase().startsWith("who is")
+                    || query.toLowerCase().startsWith("define");
+
+            if (definitionQuery) {
+                // Sort by BM25 score for definition questions
+                results.sort((a, b) ->
+                        Double.compare(((Number) b.get("bm25")).doubleValue(),
+                                ((Number) a.get("bm25")).doubleValue()));
+            } else {
+                // Sort by hybrid score otherwise
+                results.sort((a, b) ->
+                        Double.compare(((Number) b.get("hybrid")).doubleValue(),
+                                ((Number) a.get("hybrid")).doubleValue()));
+            }
+
+            // Deduplicate snippets
+            List<Map<String, Object>> uniqueResults = new ArrayList<>();
+            Set<String> seenSnippets = new HashSet<>();
+            for (Map<String, Object> r : results) {
+                String snippet = (String) r.get("snippet");
+                if (seenSnippets.add(snippet)) {
+                    uniqueResults.add(r);
+                }
+            }
+
+            // Pick best snippet as answer
+            String answer = uniqueResults.isEmpty()
+                    ? "No answer found"
+                    : (String) uniqueResults.get(0).get("snippet");
 
             Map<String, Object> out = new HashMap<>();
-            if (!results.isEmpty()) out.put("answer", results.get(0).get("snippet"));
-            out.put("results", results);
+            out.put("answer", answer);
+            out.put("results", uniqueResults);
             return out;
 
         } catch (Exception e) {
@@ -84,7 +111,3 @@ public class HybridSearchService {
         return bm25 / (10 + bm25);
     }
 }
-
-
-
-
