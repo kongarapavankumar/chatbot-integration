@@ -1,3 +1,10 @@
+Hello! How can I help you today?
+Hi there! Nice to meet you.
+Good morning! Wishing you a great day ahead.
+Good night! Sleep well.
+Goodbye! Have a great day.
+Bye! See you soon.
+
 Python is an interpreted, high-level programming language known for its readability and versatility.
 Java is a programming language that runs on the JVM.
 Spring Boot is a Java framework that simplifies building production-ready applications with minimal configuration.
@@ -11,43 +18,38 @@ Rust is a systems programming language focused on safety and performance.
 SQL is a language used to manage and query relational databases.
 NoSQL databases store data in non-relational formats such as documents or key-value pairs.
 Cloud computing provides on-demand access to computing resources over the internet.
-Machine learning is a subset of AI that enables systems to learn from data without explicit programming.
-Artificial Intelligence is the simulation of human intelligence processes by machines.
-Deep learning is a branch of machine learning that uses neural networks with many layers.
-Blockchain is a distributed ledger technology that ensures secure and transparent transactions.
-Cryptocurrency is a digital currency that uses cryptography for security and operates on blockchain.
-Bitcoin is the first decentralized cryptocurrency created in 2009.
-Ethereum is a blockchain platform that supports smart contracts and decentralized applications.
-Cybersecurity is the practice of protecting systems and networks from digital attacks.
-Big Data refers to large, complex datasets that require advanced tools to process and analyze.
-Data Science combines statistics, programming, and domain knowledge to extract insights from data.
-DevOps is a set of practices that combines software development and IT operations.
-Agile methodology is an iterative approach to software development focused on collaboration and flexibility.
-Scrum is a framework for managing complex projects using Agile principles.
-Kanban is a visual workflow management method used to improve efficiency.
 Docker is a platform for developing, shipping, and running applications in containers.
 Kubernetes is an open-source system for automating deployment and scaling of containerized applications.
 Microservices architecture structures applications as a collection of loosely coupled services.
 API stands for Application Programming Interface, enabling communication between software systems.
 REST is an architectural style for designing networked applications using HTTP.
 GraphQL is a query language for APIs that allows clients to request specific data.
-Operating systems manage hardware and software resources on computers.
-Linux is an open-source operating system widely used in servers and embedded systems.
-Windows is a proprietary operating system developed by Microsoft.
-macOS is the operating system developed by Apple for its computers.
-Android is a mobile operating system based on Linux, developed by Google.
-iOS is Apple’s mobile operating system for iPhones and iPads.
-5G is the fifth generation of mobile network technology offering faster speeds and lower latency.
-The Internet of Things refers to interconnected devices that communicate and share data.
-Virtual Reality immerses users in a simulated environment using headsets.
-Augmented Reality overlays digital information onto the real world.
-Quantum computing uses quantum mechanics to perform computations beyond classical computers.
-DNA is the molecule that carries genetic information in living organisms.
-Photosynthesis is the process by which plants convert sunlight into energy.
-Gravity is the force that attracts objects toward the center of the Earth.
+
+The capital of India is New Delhi.
+The capital of the United States is Washington, D.C.
+Mount Everest is the tallest mountain in the world.
+The Pacific Ocean is the largest ocean on Earth.
+There are seven continents on Earth.
 The Solar System consists of the Sun and the celestial bodies orbiting it.
 The Milky Way is the galaxy that contains our Solar System.
 Light travels at approximately 299,792 kilometers per second in a vacuum.
 Water boils at 100 degrees Celsius at sea level.
+Gravity is the force that attracts objects toward the center of the Earth.
+
+DNA is the molecule that carries genetic information in living organisms.
+Photosynthesis is the process by which plants convert sunlight into energy.
 The human brain controls thought, memory, emotion, and sensory processing.
 The heart pumps blood throughout the human body.
+Earth is about 4.5 billion years old.
+An adult human body has 206 bones.
+
+George Washington was the first President of the United States.
+Alexander Graham Bell invented the telephone.
+The Great Wall of China is a historic fortification built to protect China from invasions.
+
+The sky appears blue because of the scattering of sunlight by the atmosphere.
+Rainbows are formed when light is refracted and reflected in water droplets.
+Sleep helps the body and brain rest, repair, and process memories.
+Bananas are berries, but strawberries are not.
+Honey never spoils and can last thousands of years.
+Sharks existed before trees on Earth.
