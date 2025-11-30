@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Train Your Bot</h3>
+<textarea id="trainData" rows="6" cols="60">
+{
+  "id": "java101",
+  "title": "Java Basics",
+  "content": "Java is a programming language that runs on the JVM."
+}
+</textarea>
+<br>
+<button onclick="train()">Send Train Request</button>
+<p id="trainResult"></p>
+
+<hr>
+
+<h3>Ask the Bot</h3>
+<input id="question" type="text" size="60" value="What is Java?"/>
+<br><br>
+<button onclick="ask()">Ask</button>
+<p id="chatResult"></p>
+
+<script>
+    function train() {
+        fetch("http://localhost:8080/train", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: document.getElementById("trainData").value
+        })
+        .then(r => r.text())
+        .then(t => document.getElementById("trainResult").innerText = t);
+    }
+
+    function ask() {
+        fetch("http://localhost:8080/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: document.getElementById("question").value })
+        })
+        .then(r => r.json())
+        .then(j => document.getElementById("chatResult").innerText = JSON.stringify(j, null, 2));
+    }
+</script>
+
+</body>
+</html>
